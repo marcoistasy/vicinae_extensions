@@ -5,7 +5,7 @@
   "description": "Gracefully close every open user application in parallel, on macOS, Windows and Linux",
   "categories": ["Productivity", "System"],
   "license": "MIT",
-  "author": "marco",
+  "author": "marcoistasy",
   "contributors": [],
   "pastContributors": [],
   "icon": "extension_icon.png",

@@ -12,14 +12,14 @@ type ExtensionPreferences = {
 declare type Preferences = ExtensionPreferences
 
 declare namespace Preferences {
-  /** Command: System Theme Toggle */
+  /** Command: Toggle Theme */
 	export type ToggleTheme = ExtensionPreferences & {
 		
 	}
 }
 
 declare namespace Arguments {
-  /** Command: System Theme Toggle */
+  /** Command: Toggle Theme */
 	export type ToggleTheme = {
 		
 	}

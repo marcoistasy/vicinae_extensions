@@ -12,11 +12,13 @@
   "contributors": [],
   "pastContributors": [],
   "icon": "icon.png",
+  "version": "1.0.0",
   "commands": [
     {
       "name": "toggle-theme",
-      "title": "System Theme Toggle",
-      "description": "Switch between dark and light mode",
+      "title": "Toggle Theme",
+      "subtitle": "Switch between dark and light mode",
+      "description": "Toggles the operating system appearance between dark and light mode (macOS, Windows, Linux)",
       "mode": "no-view"
     }
   ],

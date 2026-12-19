@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
-  "name": "quit-all-apps",
-  "title": "Quit All Apps",
+  "name": "app-quiter",
+  "title": "App Quiter",
   "description": "Gracefully close every open user application in parallel, on macOS, Windows and Linux",
   "categories": ["Productivity", "System"],
   "license": "MIT",

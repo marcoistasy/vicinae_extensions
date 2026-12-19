@@ -1,4 +1,4 @@
-# Quit All Apps
+# App Quiter
 
 Close every open application in one command, or quit a single app from a searchable list, on macOS, Windows and Linux.
 

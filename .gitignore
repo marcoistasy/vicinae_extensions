@@ -31,3 +31,6 @@ pnpm-debug.log*
 # Caches / temp
 .cache/
 .temp/
+
+# Production
+/vicinae-env.d.ts

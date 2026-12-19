@@ -20,7 +20,7 @@ export function getDriver(platform: NodeJS.Platform = process.platform): Driver 
     default:
       throw new UserFacingError(
         "Unsupported platform",
-        `Quit All Apps supports macOS, Windows and Linux, but this system reports "${platform}".`,
+        `App Quiter supports macOS, Windows and Linux, but this system reports "${platform}".`,
       );
   }
 }

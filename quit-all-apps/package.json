@@ -17,6 +17,14 @@
       "subtitle": "Close every open application",
       "description": "Close all open user applications at once, keeping system processes and Vicinae running",
       "mode": "no-view"
+    },
+    {
+      "name": "quit-app",
+      "title": "Quit App",
+      "subtitle": "Close a single application",
+      "description": "Search the currently running user applications and quit the selected one",
+      "keywords": ["quit", "close", "app", "kill"],
+      "mode": "view"
     }
   ],
   "preferences": [

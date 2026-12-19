@@ -1,6 +1,6 @@
 # Quit All Apps
 
-Close every open application in one command, on macOS, Windows and Linux.
+Close every open application in one command, or quit a single app from a searchable list, on macOS, Windows and Linux.
 
 All apps are asked to quit **at the same time** (one batched call, or one concurrent call per app), and the command returns the moment the last one has exited rather than waiting out a fixed delay.
 
@@ -12,6 +12,15 @@ Only user applications. The following are always left alone:
 - **Core system and desktop-shell processes**: Finder, Dock and SystemUIServer on macOS; Explorer, DWM and the shell hosts on Windows; GNOME Shell, Plasma, panels, bars, portals, polkit and input methods on Linux.
 
 Apps are closed gracefully, so they can show their own "save changes?" dialogs. An app that is waiting on such a dialog (or is minimized to the tray) is reported as still running instead of being killed, unless you opt in to force quitting.
+
+## Commands
+
+| Command | Mode | Description |
+| --- | --- | --- |
+| Quit All Apps | no-view | Closes every open user application at once. |
+| Quit App | view | Shows a fuzzy-searchable list of the currently running user applications (same discovery and exclusions as Quit All Apps). Press Enter on an app to quit just that one; it disappears from the list as soon as it exits. |
+
+The same preferences apply to both commands: **Quit App** respects "Keep Open" exclusions and hides protected system processes, and it uses the grace period / force-quit settings when quitting the selected app.
 
 ## Preferences
 
@@ -26,7 +35,7 @@ Apps are closed gracefully, so they can show their own "save changes?" dialogs. 
 
 | Platform | Listing | Closing |
 | --- | --- | --- |
-| macOS | System Events (visible, non-background apps) | `quit` Apple event per app, run concurrently |
+| macOS | NSWorkspace (visible, non-background apps) | `quit` Apple event per app, run concurrently |
 | Windows | PowerShell: processes that own a visible window | `taskkill` (a normal window close request) per app, run concurrently |
 | Linux (Hyprland) | `hyprctl clients -j` | one batched `hyprctl closewindow` call |
 | Linux (Sway) | `swaymsg -t get_tree` | one batched `kill` call |
@@ -38,7 +47,7 @@ On Linux the first source that matches your session is used; if it fails, the ne
 
 ## Requirements
 
-- **macOS**: the first run asks for permission to control System Events (System Settings → Privacy & Security → Automation).
+- **macOS**: the first quit asks for permission to send Apple events (System Settings → Privacy & Security → Automation). Listing running apps needs no permission.
 - **Windows**: Windows PowerShell (included with Windows).
 - **Linux**: the CLI for your compositor (`hyprctl`, `swaymsg` or `niri`), `wmctrl` on X11, or `systemctl` for the systemd fallback. A clear error names whatever is missing.
 

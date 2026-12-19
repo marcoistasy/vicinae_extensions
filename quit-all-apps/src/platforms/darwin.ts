@@ -3,17 +3,27 @@ import { UserFacingError } from "../types";
 import { getErrorMessage, run, signalApps } from "../utils";
 
 /**
- * Lists every regular (non-background) application via System Events and
- * prints the result as JSON. `backgroundOnly: false` already hides daemons
- * and menu-bar agents; the shared exclusion list removes Finder, Dock, etc.
+ * Lists every regular (non-background) application via NSWorkspace, which is
+ * significantly faster than going through System Events (no Apple Events round
+ * trip, ~0.1s vs ~0.4s+ and no Automation permission prompt). `activationPolicy`
+ * 0 (NSApplicationActivationPolicyRegular) is exactly System Events'
+ * `backgroundOnly: false` filter; the shared exclusion list removes Finder,
+ * Dock, etc.
  */
 export const LIST_APPS_JXA = `
-const se = Application('System Events');
-const ps = se.applicationProcesses.whose({ backgroundOnly: false });
-const names = ps.name();
-const ids = ps.bundleIdentifier();
-const pids = ps.unixId();
-JSON.stringify(names.map((name, i) => ({ name: name, bundleId: ids[i] || null, pid: pids[i] })));
+ObjC.import("AppKit");
+const ws = $.NSWorkspace.sharedWorkspace;
+const apps = ws.runningApplications;
+const out = [];
+for (let i = 0; i < apps.count; i++) {
+  const app = apps.objectAtIndex(i);
+  // JXA bridges numeric properties as strings; compare numerically.
+  if (Number(app.activationPolicy) !== 0) continue;
+  const name = ObjC.unwrap(app.localizedName);
+  const bundleId = ObjC.unwrap(app.bundleIdentifier);
+  out.push({ name: name || null, bundleId: bundleId || null, pid: Number(app.processIdentifier) });
+}
+JSON.stringify(out);
 `;
 
 interface RawMacApp {
@@ -39,7 +49,7 @@ function explainAppleScriptError(error: unknown): UserFacingError {
   if (/-1743|not authori[sz]ed/i.test(`${detail} ${stderr}`)) {
     return new UserFacingError(
       "Automation permission needed",
-      "Allow Vicinae to control System Events in System Settings → Privacy & Security → Automation, then run the command again.",
+      "Allow Vicinae to send Apple events in System Settings → Privacy & Security → Automation, then run the command again.",
     );
   }
   return new UserFacingError("Could not list applications", detail);

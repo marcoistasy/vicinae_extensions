@@ -109,6 +109,22 @@ const LINUX = [
   "xwaylandvideobridge",
   "autostart",
   "app-dbus-",
+  // GNOME/Zorin session helpers that show up as app-*.scope entries even
+  // though they are part of the desktop, not user applications.
+  "gnome-session-binary",
+  "org.gnome.settingsdaemon",
+  "org.gnome.gsd",
+  "org.gnome.evolution",
+  "org.gnome.software",
+  "gnome-software",
+  "org.gnome.update-notifier",
+  "update-notifier",
+  "at-spi",
+  "org.a11y.at-spi",
+  "org.gnome.desktop",
+  "gnome-initial-setup",
+  "org.gnome.control-center",
+  "com.zorin.desktop",
 ];
 
 function normalize(value: string): string {

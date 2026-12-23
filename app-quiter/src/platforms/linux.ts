@@ -274,6 +274,33 @@ function readCgroupPids(cgroup: string): number[] {
 
 const SYSTEMCTL_HINT = "systemctl was not found. This fallback needs a systemd-based desktop session.";
 
+/**
+ * GNOME/KDE sometimes create two scopes for one app: a launcher-prefixed
+ * parent (e.g. `app-gnome-google-chrome-3654.scope`, whose cgroup holds the
+ * whole session) and the app's own scope (`app-com.google.Chrome-3654.scope`).
+ * Both share the leader PID in their unit name. Keep the scope with the fewest
+ * processes — that's the app's own scope — and drop the parent.
+ */
+export function dedupeSystemdApps(apps: AppTarget[]): AppTarget[] {
+  const result: AppTarget[] = [];
+  const indexByLeader = new Map<string, number>();
+  for (const app of apps) {
+    const leader = app.unit?.match(/-(\d+)\.(?:scope|service)$/)?.[1];
+    if (!leader) {
+      result.push(app);
+      continue;
+    }
+    const index = indexByLeader.get(leader);
+    if (index === undefined) {
+      indexByLeader.set(leader, result.length);
+      result.push(app);
+    } else if (result[index] && app.pids.length < result[index].pids.length) {
+      result[index] = app;
+    }
+  }
+  return result;
+}
+
 const systemdScopes: Backend = {
   label: "systemd",
   detect: () => true,
@@ -291,12 +318,13 @@ const systemdScopes: Backend = {
       ["--user", "show", "-p", "Id", "-p", "ControlGroup", ...units],
       { installHint: SYSTEMCTL_HINT },
     );
-    return parseUnitShow(shown).flatMap(({ unit, cgroup }) => {
+    const apps = parseUnitShow(shown).flatMap(({ unit, cgroup }) => {
       const pids = readCgroupPids(cgroup);
       // Without readable PIDs we could not tell whether the app really quit.
       if (pids.length === 0) return [];
       return [{ name: nameFromUnit(unit), pids, unit, aliases: [unit] }];
     });
+    return dedupeSystemdApps(apps);
   },
   async close(apps) {
     const units = apps.flatMap((app) => (app.unit ? [app.unit] : []));

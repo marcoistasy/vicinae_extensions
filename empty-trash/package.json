@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "empty-trash",
+  "title": "Empty Trash",
+  "description": "Empty the system Trash / Recycle Bin from anywhere, on macOS, Windows and Linux",
+  "categories": ["Productivity", "System"],
+  "license": "MIT",
+  "author": "marcoistasy",
+  "contributors": [],
+  "pastContributors": [],
+  "icon": "extension_icon.png",
+  "version": "1.0.0",
+  "commands": [
+    {
+      "name": "empty-trash",
+      "title": "Empty Trash",
+      "subtitle": "Empty the Trash / Recycle Bin",
+      "description": "Permanently delete every item in the system Trash, Recycle Bin or FreeDesktop trash folder",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "confirm-before-empty",
+      "title": "Confirm Before Emptying",
+      "label": "Ask for confirmation before deleting anything",
+      "description": "Emptying the trash is irreversible; keep this enabled unless you know what you are doing",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    }
+  ],
+  "scripts": {
+    "build": "vici build",
+    "dev": "vici develop",
+    "lint": "vici lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vicinae/api": "^0.31.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.2"
+  }
+}
